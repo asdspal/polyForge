@@ -13,6 +13,9 @@ export default defineConfig({
       '@': srcDir,
     },
   },
+  css: {
+    postcss: './postcss.config.js',
+  },
   test: {
     globals: true,
     environment: 'jsdom',

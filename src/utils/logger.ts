@@ -33,6 +33,10 @@ export class Logger {
     this.userId = userId ?? null;
   }
 
+  setAuthContext(userId?: string, _walletAddress?: string): void {
+    this.userId = userId ?? null;
+  }
+
   clearContext(): void {
     this.requestId = null;
     this.userId = null;
@@ -104,7 +108,7 @@ export class Logger {
     if (typeof this.productionOverride === 'boolean') {
       return this.productionOverride;
     }
-    return Boolean(import.meta.env?.PROD);
+    return typeof process !== 'undefined' && Boolean(process.env?.NODE_ENV === 'production');
   }
 
   private sanitizeMetadata(metadata?: LogMetadata): LogMetadata | undefined {

@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { PrivyProvider } from './providers/PrivyProvider';
 
 import App from '@/App';
 import '@/index.css';
@@ -12,6 +13,8 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <PrivyProvider>
+      <App />
+    </PrivyProvider>
   </StrictMode>,
 );
